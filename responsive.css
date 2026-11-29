@@ -1,14 +1,12 @@
 /* Responsive Stylesheet */
 
 /* Grid card adjustments for responsiveness on all screen sizes */
-.search-results-grid,
 .recommendations-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 25px 15px;
 }
 
-.search-results-grid .video-card,
 .recommendations-grid .video-card {
   width: 100%;
   height: auto;
@@ -213,10 +211,25 @@
     font-size: 18px;
   }
 
-  .search-results-grid,
   .recommendations-grid {
     grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
     gap: 20px 10px;
+  }
+
+  .search-results-grid {
+    gap: 12px;
+  }
+
+  .search-result-info {
+    padding: 10px;
+  }
+
+  .search-result-info h3 {
+    font-size: 13px;
+  }
+
+  .search-scroll-button {
+    display: none;
   }
 
   .player-play-btn {
@@ -289,7 +302,6 @@
   }
 
   /* Exact 2 column grids for search and recommendations on mobile */
-  .search-results-grid,
   .recommendations-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 15px 10px;

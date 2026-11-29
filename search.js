@@ -5,104 +5,179 @@ function initSearch() {
   const searchCloseBtn = document.getElementById('search-close-btn');
   const searchInput = document.getElementById('search-input');
   const searchResultsGrid = document.getElementById('search-results-grid');
+  const searchResultsCarousel = document.querySelector('.search-results-carousel');
+  const searchResultsTitle = document.querySelector('.search-results-title');
+  const previousButton = document.getElementById('search-scroll-left');
+  const nextButton = document.getElementById('search-scroll-right');
 
   if (!searchBtn || !searchOverlay || !searchCloseBtn || !searchInput || !searchResultsGrid) return;
 
-  // Open search overlay
-  searchBtn.addEventListener('click', () => {
-    searchOverlay.classList.add('active');
-    document.body.style.overflow = 'hidden'; // Disable scroll behind
-    setTimeout(() => searchInput.focus(), 100);
-  });
+  let autoplayTimer;
+  let resumeTimer;
+  let pointerIsOver = false;
+  let userPaused = false;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Close search overlay
-  const closeSearch = () => {
-    searchOverlay.classList.remove('active');
-    document.body.style.overflow = 'auto'; // Enable scroll
-    searchInput.value = '';
-    searchResultsGrid.innerHTML = '';
+  const stopAutoplay = () => {
+    window.clearInterval(autoplayTimer);
+    autoplayTimer = undefined;
   };
 
-  searchCloseBtn.addEventListener('click', closeSearch);
+  const startAutoplay = () => {
+    stopAutoplay();
+    if (reduceMotion || pointerIsOver || userPaused ||
+        searchResultsGrid.scrollWidth <= searchResultsGrid.clientWidth) return;
 
-  // Close search on Escape key press
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && searchOverlay.classList.contains('active')) {
-      closeSearch();
-    }
-  });
+    autoplayTimer = window.setInterval(() => {
+      const atEnd = searchResultsGrid.scrollLeft + searchResultsGrid.clientWidth >=
+        searchResultsGrid.scrollWidth - 4;
+      if (atEnd) {
+        searchResultsGrid.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        const card = searchResultsGrid.querySelector('.search-result-card');
+        const gap = parseFloat(getComputedStyle(searchResultsGrid).columnGap) || 0;
+        searchResultsGrid.scrollBy({
+          left: (card ? card.getBoundingClientRect().width : searchResultsGrid.clientWidth * 0.8) + gap,
+          behavior: 'smooth'
+        });
+      }
+    }, 3000);
+  };
 
-  // Helper function to build a video card HTML string
-  const createVideoCardHTML = (video) => {
+  const pauseForInteraction = () => {
+    userPaused = true;
+    stopAutoplay();
+    window.clearTimeout(resumeTimer);
+    resumeTimer = window.setTimeout(() => {
+      userPaused = false;
+      startAutoplay();
+    }, 3500);
+  };
+
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, character => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
+
+  const createVideoCardHTML = video => {
     const isUploadingSoon = video.views === 'Uploading Soon';
-    const badgeText = isUploadingSoon ? 'Soon' : (video.episode ? `E${video.episode}/${video.totalEpisodes || ''}` : '');
-    const badgeHTML = badgeText ? `<span class="card-badge" style="${isUploadingSoon ? 'background-color: #f39c12;' : ''}">${badgeText}</span>` : '';
-    const playBtnHTML = isUploadingSoon ? '<i class="fas fa-clock"></i>' : '<i class="fas fa-play"></i>';
-    const viewsHTML = isUploadingSoon 
-      ? `<span><i class="fas fa-clock"></i> Uploading Soon</span>`
-      : `<span class="card-meta-views"><i class="far fa-eye"></i> ${video.views}</span>`;
-    const durationHTML = (isUploadingSoon || !video.duration)
-      ? ''
-      : `<span class="card-meta-duration"><i class="far fa-clock"></i> ${video.duration}</span>`;
-    
+    const seasonHTML = video.season ? `Season ${video.season}` : '';
+    const viewsHTML = isUploadingSoon
+      ? '<span><i class="fas fa-clock"></i> Uploading Soon</span>'
+      : `<span><i class="far fa-eye"></i> ${escapeHTML(video.views)} views</span>`;
+    const releaseHTML = video.expectedDate
+      ? `<span><i class="far fa-calendar-alt"></i> Expected ${escapeHTML(video.expectedDate)}</span>`
+      : (video.duration ? `<span><i class="far fa-clock"></i> ${escapeHTML(video.duration)}</span>` : '');
+    const description = video.description || '';
+
     return `
-      <div class="video-card ${isUploadingSoon ? 'soon-card' : ''}" onclick="location.href='watch.html?id=${video.id}'">
-        <div class="video-card-inner">
-          <div class="card-img-wrapper">
-            <img src="${video.thumbnail}" alt="${video.title}" loading="lazy">
-          </div>
-          <div class="card-play-btn">
-            ${playBtnHTML}
-          </div>
-          ${badgeHTML}
-          <div class="card-info-overlay">
-            <h3 class="card-title">${video.title}</h3>
-            <div class="card-meta">
-              <span class="card-meta-category">${video.category}</span>
-              ${viewsHTML}
-              ${durationHTML}
-            </div>
-          </div>
+      <a class="search-result-card" href="watch.html?id=${encodeURIComponent(video.id)}" role="listitem">
+        <div class="search-result-thumbnail">
+          <img src="${escapeHTML(video.thumbnail)}" alt="${escapeHTML(video.title)}" loading="lazy">
+          <span class="search-result-play" aria-hidden="true">
+            <i class="fas ${isUploadingSoon ? 'fa-clock' : 'fa-play'}"></i>
+          </span>
+          ${seasonHTML ? `<span class="card-badge">${escapeHTML(seasonHTML)}</span>` : ''}
         </div>
-      </div>
+        <div class="search-result-info">
+          <h3>${escapeHTML(video.title)}</h3>
+          <div class="search-result-meta">
+            <span class="card-meta-category">${escapeHTML(video.category)}</span>
+            ${viewsHTML}
+            ${releaseHTML}
+          </div>
+          ${description ? `<p>${escapeHTML(description)}</p>` : ''}
+        </div>
+      </a>
     `;
   };
 
-  // Perform search
-  searchInput.addEventListener('input', (e) => {
-    const query = e.target.value.toLowerCase().trim();
-    
-    if (query.length === 0) {
-      searchResultsGrid.innerHTML = `
-        <div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">
-          Type to search vlogs by title, category, or description...
-        </div>
-      `;
-      return;
-    }
-
-    // Filter videos by title, category, or description
-    const filteredVideos = videos.filter(video => {
-      return (
-        video.title.toLowerCase().includes(query) ||
-        video.category.toLowerCase().includes(query) ||
-        video.description.toLowerCase().includes(query)
-      );
+  const renderResults = query => {
+    const normalizedQuery = query.toLocaleLowerCase().trim();
+    const matchedVideos = videos.filter(video => {
+      const searchableText = [
+        video.title,
+        video.category,
+        video.section,
+        video.series,
+        video.description,
+        video.expectedDate,
+        video.searchTerms
+      ].filter(Boolean).join(' ').toLocaleLowerCase();
+      return !normalizedQuery || searchableText.includes(normalizedQuery);
     });
 
-    if (filteredVideos.length === 0) {
-      searchResultsGrid.innerHTML = `
-        <div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">
-          No matches found for "${e.target.value}"
-        </div>
-      `;
-      return;
+    if (searchResultsTitle) {
+      searchResultsTitle.textContent = normalizedQuery
+        ? `${matchedVideos.length} ${matchedVideos.length === 1 ? 'result' : 'results'}`
+        : 'Explore videos';
     }
 
-    // Render results
-    searchResultsGrid.innerHTML = filteredVideos.map(video => createVideoCardHTML(video)).join('');
+    searchResultsGrid.innerHTML = matchedVideos.length
+      ? matchedVideos.map(createVideoCardHTML).join('')
+      : '<p class="search-empty-message">No videos found.</p>';
+    searchResultsGrid.scrollTo({ left: 0, behavior: 'auto' });
+    window.requestAnimationFrame(startAutoplay);
+  };
+
+  const closeSearch = () => {
+    searchOverlay.classList.remove('active');
+    document.body.style.overflow = 'auto';
+    searchInput.value = '';
+    searchResultsGrid.innerHTML = '';
+    stopAutoplay();
+    window.clearTimeout(resumeTimer);
+    pointerIsOver = false;
+    userPaused = false;
+  };
+
+  searchBtn.addEventListener('click', () => {
+    searchOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    renderResults(searchInput.value);
+    window.setTimeout(() => searchInput.focus(), 100);
   });
+
+  searchCloseBtn.addEventListener('click', closeSearch);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && searchOverlay.classList.contains('active')) closeSearch();
+  });
+  searchInput.addEventListener('input', event => renderResults(event.target.value));
+
+  const carouselInteractionTarget = searchResultsCarousel || searchResultsGrid;
+  carouselInteractionTarget.addEventListener('pointerenter', () => {
+    pointerIsOver = true;
+    stopAutoplay();
+  });
+  carouselInteractionTarget.addEventListener('pointerleave', () => {
+    pointerIsOver = false;
+    startAutoplay();
+  });
+  searchResultsGrid.addEventListener('focusin', stopAutoplay);
+  searchResultsGrid.addEventListener('focusout', event => {
+    if (!searchResultsGrid.contains(event.relatedTarget)) startAutoplay();
+  });
+  ['wheel', 'touchstart', 'pointerdown'].forEach(eventName => {
+    searchResultsGrid.addEventListener(eventName, pauseForInteraction, { passive: true });
+  });
+
+  if (previousButton) {
+    previousButton.addEventListener('click', () => {
+      pauseForInteraction();
+      searchResultsGrid.scrollBy({ left: -searchResultsGrid.clientWidth * 0.75, behavior: 'smooth' });
+    });
+  }
+  if (nextButton) {
+    nextButton.addEventListener('click', () => {
+      pauseForInteraction();
+      searchResultsGrid.scrollBy({ left: searchResultsGrid.clientWidth * 0.75, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('resize', startAutoplay);
 }
 
-// Initialize on load
 document.addEventListener('DOMContentLoaded', initSearch);

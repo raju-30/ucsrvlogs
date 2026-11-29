@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vlog Maps - Explore Destinations | UCSR Vlogs</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="maps.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+  <!-- Loading Animation Overlay -->
+  <div class="loader-wrapper">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-play-circle"></i>UCSR<span> Vlogs</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#devotional-section">Devotional</a></li>
+        <li><a href="index.html#adventure-section">Adventure</a></li>
+        <li><a href="index.html#short-films-section">Short Films</a></li>
+        <li><a href="maps.html" class="active">Maps</a></li>
+        <li class="nav-dropdown">
+          <a href="javascript:void(0)" class="dropdown-toggle">More <i class="fas fa-chevron-down dropdown-arrow"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="index.html#food-section">Food</a></li>
+            <li><a href="index.html#timepass-section">Timepass</a></li>
+            <li><a href="index.html#reviews-section">Reviews</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <div class="nav-actions">
+      <button class="search-btn" aria-label="Search">
+        <i class="fas fa-search"></i>
+      </button>
+      <button class="menu-toggle" aria-label="Menu Toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Maps Page Content -->
+  <main class="maps-page">
+    <!-- Compact Page Header & Filters -->
+    <section class="maps-header-section">
+      <div class="maps-title-row">
+        <div class="maps-summary-pills" id="maps-summary-pills">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Map Filters -->
+      <div class="map-filters" id="map-filters" role="tablist" aria-label="Filter vlog destinations">
+        <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">
+          <i class="fas fa-globe-asia"></i> All Locations
+        </button>
+        <button class="filter-pill" data-filter="Devotional Places" role="tab" aria-selected="false">
+          <i class="fas fa-om"></i> Devotional Places
+        </button>
+        <button class="filter-pill" data-filter="Travel Destinations" role="tab" aria-selected="false">
+          <i class="fas fa-route"></i> Travel Destinations
+        </button>
+        <button class="filter-pill" data-filter="Andhra Pradesh" role="tab" aria-selected="false">
+          <i class="fas fa-map-pin"></i> Andhra Pradesh
+        </button>
+        <button class="filter-pill" data-filter="Other States" role="tab" aria-selected="false">
+          <i class="fas fa-plane-departure"></i> Other States
+        </button>
+      </div>
+    </section>
+
+    <!-- Interactive Map + Destination Information Panel -->
+    <section class="maps-workspace" id="maps-workspace">
+      <div class="map-stage">
+        <div id="vlog-map" class="vlog-map" aria-label="Interactive Vlog Destinations Map"></div>
+        <div class="map-status-overlay" id="map-status-overlay" style="display: none;">
+          <div class="map-status-card">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p id="map-status-message">Unable to load map tiles right now. You can still browse all destinations below.</p>
+          </div>
+        </div>
+        <button class="map-reset-btn" id="map-reset-btn" type="button" title="Fit all destinations">
+          <i class="fas fa-expand-arrows-alt"></i> Show All
+        </button>
+      </div>
+
+      <!-- Destination Information Panel -->
+      <aside class="destination-panel" id="destination-panel" aria-live="polite">
+        <!-- Dynamically updated when a destination is selected -->
+      </aside>
+    </section>
+
+    <!-- Explore Destinations Section -->
+    <section class="explore-destinations-section">
+      <div class="explore-header">
+        <h2 class="category-title">Explore Destinations</h2>
+        <span class="explore-count" id="explore-count"></span>
+      </div>
+      <div class="destinations-grid" id="destinations-grid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Live Search Overlay -->
+  <div class="search-overlay" id="search-overlay">
+    <div class="search-header">
+      <div class="search-input-wrapper">
+        <input type="text" id="search-input" class="search-input" placeholder="Search by title, category, description..." autocomplete="off">
+        <i class="fas fa-search search-icon-inside"></i>
+      </div>
+      <button class="search-close-btn" id="search-close-btn" aria-label="Close search">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="search-results-title">Explore videos</div>
+    <div class="search-results-carousel">
+      <button class="search-scroll-button search-scroll-left" id="search-scroll-left" type="button" aria-label="Scroll videos left">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <div class="search-results-grid" id="search-results-grid" role="list" aria-live="polite">
+        <!-- Matching video thumbnails populate here -->
+      </div>
+      <button class="search-scroll-button search-scroll-right" id="search-scroll-right" type="button" aria-label="Scroll videos right">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer>
+    <div style="text-align: center; max-width: 600px; margin: 0 auto; line-height: 1.8; padding: 10px 0;">
+      <p style="font-weight: 700; font-size: 18px; color: var(--text-color); margin-bottom: 8px; letter-spacing: 1px;">UCSR VLOGS &copy;</p>
+      <p style="font-style: italic; color: var(--text-muted); margin-bottom: 12px; font-size: 15px;">Spiritual Steps, Adventurous Miles & Creative Frames</p>
+      <p style="font-size: 12px; opacity: 0.6; text-transform: uppercase; letter-spacing: 2px;">Estd 2005</p>
+    </div>
+  </footer>
+
+  <!-- Script Modules -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="videos.js" defer></script>
+  <script src="newly_uploaded.js" defer></script>
+  <script src="destinations.js" defer></script>
+  <script src="search.js" defer></script>
+  <script src="maps.js" defer></script>
+</body>
+</html>
+

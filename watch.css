@@ -158,12 +158,69 @@
   padding: 30px;
 }
 
+.episodes-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.episodes-header-row .episodes-title {
+  margin-bottom: 0;
+}
+
 .episodes-title {
   font-size: 20px;
   margin-bottom: 20px;
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+/* Season Tabs Selector */
+.season-tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.season-tab {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-muted);
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition-smooth);
+}
+
+.season-tab:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-color);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.season-tab.active {
+  background-color: rgba(229, 9, 20, 0.15);
+  border-color: var(--accent-color);
+  color: var(--text-color);
+  box-shadow: 0 4px 15px rgba(229, 9, 20, 0.3);
+}
+
+.season-tab.active i {
+  color: var(--accent-color);
 }
 
 .episodes-list {
@@ -287,6 +344,21 @@
 
   .video-detail-title {
     font-size: 26px;
+  }
+
+  .episodes-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .season-tabs {
+    width: 100%;
+  }
+
+  .season-tab {
+    padding: 7px 16px;
+    font-size: 13px;
   }
 
   .episode-item {

@@ -10,9 +10,10 @@ UCSR Vlogs is a premium, modern, production-quality video streaming website styl
 * **Continue Watching Row**: Uses browser `localStorage` to check previously opened vlogs and dynamically renders them in a continuation row, which hides itself if no history exists.
 * **Dynamic Horizontal Sliders**: Touch-swipe scroll snaps for mobile/tablets and custom smooth scrolling button controls on desktop. Auto-hides arrows when content fits.
 * **Premium Hover Cards**: Video cards scale up, glow with accent outlines, and fade in hover details (including a custom Play icon, category text, view counters, and durations) smoothly on cursor focus.
-* **Instant Live Search Overlay**: Opens full-screen glassmorphic search overlay focusing keyboard input immediately. Filters titles, descriptions, and categories dynamically as the user types.
+* **Instant Live Search Overlay**: Opens a full-screen search overlay with thumbnail results, title and metadata, case-insensitive partial matching, and direct links to the existing watch page. Results can be browsed with a responsive, manually controllable carousel that pauses during interaction.
 * **Watch details page (`watch.html`)**: Focuses on video metadata, YouTube play triggers, and custom dynamic components:
   * *Series Episode Picker*: Renders a list of all episodes in a series, highlights the active episode, and updates the watch frame upon selection.
+  * *Season Picker*: Shows the available seasons for a series, including upcoming entries with their expected release dates.
   * *More Like This*: Relies on category classification to automatically match and suggest related content.
   * *Watch More*: Suggests randomized, shuffled selections from alternate categories to increase user engagement.
 * **Production Polish**: Section scroll fade-ins via the Intersection Observer API, CSS button ripple effect listeners, lazy-loading thumbnail attributes, and global CSS parameters.
@@ -60,6 +61,8 @@ Vlog items inside [videos.js](file:///t:/UCSR%20CODES/HTML/vlogs-2/videos.js) ad
   dateAdded: "2026-06-18"
 }
 ```
+
+Upcoming entries can use `views: "Uploading Soon"` and an `expectedDate` string. Add `section: "Devotional"` when the displayed category is a subcategory such as "D2D Walk" but the entry belongs in the Devotional browse row. Optional `searchTerms` can provide alternate names for catalog entries.
 
 ---
 

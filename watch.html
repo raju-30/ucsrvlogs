@@ -29,6 +29,7 @@
         <li><a href="index.html#devotional-section">Devotional</a></li>
         <li><a href="index.html#adventure-section">Adventure</a></li>
         <li><a href="index.html#short-films-section">Short Films</a></li>
+        <li><a href="maps.html">Maps</a></li>
         <li class="nav-dropdown">
           <a href="javascript:void(0)" class="dropdown-toggle">More <i class="fas fa-chevron-down dropdown-arrow"></i></a>
           <ul class="dropdown-menu">
@@ -109,9 +110,17 @@
         <i class="fas fa-times"></i>
       </button>
     </div>
-    <div class="search-results-title">Search Results</div>
-    <div class="search-results-grid" id="search-results-grid">
-      <!-- Live filtered card items populate here -->
+    <div class="search-results-title">Explore videos</div>
+    <div class="search-results-carousel">
+      <button class="search-scroll-button search-scroll-left" id="search-scroll-left" type="button" aria-label="Scroll videos left">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <div class="search-results-grid" id="search-results-grid" role="list" aria-live="polite">
+        <!-- Matching video thumbnails populate here -->
+      </div>
+      <button class="search-scroll-button search-scroll-right" id="search-scroll-right" type="button" aria-label="Scroll videos right">
+        <i class="fas fa-chevron-right"></i>
+      </button>
     </div>
   </div>
 
