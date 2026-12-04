@@ -160,6 +160,8 @@ id:7,
 title:"TIRUPATI VLOG",
 category:"Devotional",
 series:"TIRUPATI VLOG",
+season:1,
+totalSeasons:2,
 episode:1,
 totalEpisodes:1,
 featured:false,
@@ -365,6 +367,28 @@ description:`Prapancha Yatrikudu brings you an honest review of Ramayana Part-1 
 From the grand visual storytelling and powerful performances to the standout cinematic moments, we break down what makes this epic adaptation worth experiencing.
 Have a watch and share your thoughts in the comments!`,
 dateAdded:"2026-11-05"
+},
+
+{
+id:19,
+title:"Tirupati Vlog – Season 2",
+category:"Devotional",
+series:"TIRUPATI VLOG",
+season:2,
+totalSeasons:2,
+episode:1,
+totalEpisodes:1,
+featured:false,
+mostViewed:false,
+views:"Uploading Soon",
+searchTerms:"Tirupati Vaikunta Dwara Darshan Season 2",
+thumbnail:"https://res.cloudinary.com/dbo0t5d3t/image/upload/v1796368712/Golden-hour_Tirupati_Darshan_poster_ydx2mt.png",
+description:`“They say you can visit Tirupati only when Lord Venkateswara calls you.”
+
+As 2026 draws to a close, a group of students unexpectedly receive tickets for the sacred Vaikunta Dwara Darshan. For them, the tickets feel like a blessing. Their final trip of the year will take them to Tirupati, together, for a darshan none of them saw coming.
+
+Maybe this is what it feels like when Swami calls.`,
+expectedDate:"Last week of December 2026."
 }
 
 ];

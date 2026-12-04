@@ -75,15 +75,18 @@ document.addEventListener('DOMContentLoaded', () => {
         ? Array.from(seasonsSet).sort((a, b) => a - b).map(s => `Season ${s}`)
         : (matchedVideos.length > 0 ? ['Season 1'] : []);
 
+      const photos = Array.isArray(dest.photos) ? dest.photos : [];
+
       return {
         ...dest,
         videos: matchedVideos,
+        photos,
         totalViews,
         seasons: seasonList,
-        coverImage: dest.image || (matchedVideos[0] ? matchedVideos[0].thumbnail : '')
+        coverImage: dest.image || (matchedVideos[0] ? matchedVideos[0].thumbnail : (photos[0] || ''))
       };
     })
-    .filter(dest => dest.videos.length > 0);
+    .filter(dest => dest.videos.length > 0 || dest.photos.length > 0);
 
   // Summary Pills
   const summaryPillsEl = document.getElementById('maps-summary-pills');
@@ -147,6 +150,23 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `).join('');
 
+    const photosHTML = dest.videos.length === 0 && dest.photos.length > 0
+      ? `
+        <div class="map-popup-video">
+          <img class="map-popup-thumb" src="${escapeHTML(dest.photos[0])}" alt="${escapeHTML(dest.name)}" loading="lazy">
+          <div class="map-popup-video-info">
+            <div class="map-popup-video-title">${escapeHTML(dest.name)} Gallery</div>
+            <div class="map-popup-video-meta">
+              <span><i class="fas fa-images"></i> ${dest.photos.length} ${dest.photos.length === 1 ? 'Photo' : 'Photos'}</span>
+            </div>
+            <a class="map-popup-watch-btn" href="gallery.html#${encodeURIComponent(dest.id)}">
+              <i class="fas fa-images"></i> View Gallery
+            </a>
+          </div>
+        </div>
+      `
+      : '';
+
     return `
       <div class="map-popup">
         <div class="map-popup-header">
@@ -154,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="map-popup-title">${escapeHTML(dest.name)}</div>
         </div>
         <div class="map-popup-list">
-          ${videosHTML}
+          ${videosHTML || photosHTML}
         </div>
       </div>
     `;
@@ -176,6 +196,8 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    const isPhotoOnly = dest.videos.length === 0 && dest.photos.length > 0;
+
     const videosHTML = dest.videos.map(v => `
       <div class="panel-video-card">
         <img class="panel-video-thumb" src="${escapeHTML(v.thumbnail)}" alt="${escapeHTML(v.title)}" loading="lazy">
@@ -195,6 +217,54 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `).join('');
 
+    const photosHTML = isPhotoOnly
+      ? dest.photos.map((photoUrl, idx) => `
+          <div class="panel-video-card">
+            <img class="panel-video-thumb" src="${escapeHTML(photoUrl)}" alt="${escapeHTML(dest.name)} ${idx + 1}" loading="lazy">
+            <div class="panel-video-body">
+              <div class="panel-video-title">${escapeHTML(dest.name)} — Photo ${idx + 1}</div>
+              <a class="panel-watch-link" href="gallery.html#${encodeURIComponent(dest.id)}">
+                <i class="fas fa-images"></i> Open Gallery
+              </a>
+            </div>
+          </div>
+        `).join('')
+      : '';
+
+    const statsHTML = isPhotoOnly
+      ? `
+        <div class="panel-stats">
+          <div class="panel-stat-box">
+            <div class="panel-stat-value">${dest.photos.length}</div>
+            <div class="panel-stat-label">${dest.photos.length === 1 ? 'Photo' : 'Photos'}</div>
+          </div>
+          <div class="panel-stat-box">
+            <div class="panel-stat-value">Gallery</div>
+            <div class="panel-stat-label">Collection</div>
+          </div>
+          <div class="panel-stat-box">
+            <div class="panel-stat-value">AP</div>
+            <div class="panel-stat-label">${escapeHTML(dest.state)}</div>
+          </div>
+        </div>
+      `
+      : `
+        <div class="panel-stats">
+          <div class="panel-stat-box">
+            <div class="panel-stat-value">${dest.videos.length}</div>
+            <div class="panel-stat-label">${dest.videos.length === 1 ? 'Video' : 'Videos'}</div>
+          </div>
+          <div class="panel-stat-box">
+            <div class="panel-stat-value">${dest.seasons.length}</div>
+            <div class="panel-stat-label">${dest.seasons.join(', ') || '1 Season'}</div>
+          </div>
+          <div class="panel-stat-box">
+            <div class="panel-stat-value">${dest.totalViews.toLocaleString()}</div>
+            <div class="panel-stat-label">Total Views</div>
+          </div>
+        </div>
+      `;
+
     panelEl.innerHTML = `
       <div class="panel-header">
         <div>
@@ -206,23 +276,10 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
       <p class="panel-desc">${escapeHTML(dest.description)}</p>
-      <div class="panel-stats">
-        <div class="panel-stat-box">
-          <div class="panel-stat-value">${dest.videos.length}</div>
-          <div class="panel-stat-label">${dest.videos.length === 1 ? 'Video' : 'Videos'}</div>
-        </div>
-        <div class="panel-stat-box">
-          <div class="panel-stat-value">${dest.seasons.length}</div>
-          <div class="panel-stat-label">${dest.seasons.join(', ') || '1 Season'}</div>
-        </div>
-        <div class="panel-stat-box">
-          <div class="panel-stat-value">${dest.totalViews.toLocaleString()}</div>
-          <div class="panel-stat-label">Total Views</div>
-        </div>
-      </div>
-      <div class="panel-videos-heading">Associated Vlogs</div>
+      ${statsHTML}
+      <div class="panel-videos-heading">${isPhotoOnly ? 'Gallery Photos' : 'Associated Vlogs'}</div>
       <div class="panel-videos-list">
-        ${videosHTML}
+        ${videosHTML || photosHTML}
       </div>
     `;
   };
@@ -239,23 +296,31 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    gridEl.innerHTML = filtered.map(dest => `
-      <article class="destination-card ${dest.id === selectedDestinationId ? 'active' : ''}" data-dest-id="${escapeHTML(dest.id)}">
-        <div class="destination-card-media">
-          <img src="${escapeHTML(dest.coverImage)}" alt="${escapeHTML(dest.name)}" loading="lazy">
-          <span class="destination-card-badge">
-            <i class="fas fa-video"></i> ${dest.videos.length} ${dest.videos.length === 1 ? 'Vlog' : 'Vlogs'}
-          </span>
-        </div>
-        <div class="destination-card-body">
-          <span class="destination-card-state">${escapeHTML(dest.state)}</span>
-          <h3 class="destination-card-title">${escapeHTML(dest.name)}</h3>
-          <ul class="destination-card-vlogs">
-            ${dest.videos.map(v => `<li><i class="fas fa-play-circle"></i> <span>${escapeHTML(v.title)}</span></li>`).join('')}
-          </ul>
-        </div>
-      </article>
-    `).join('');
+    gridEl.innerHTML = filtered.map(dest => {
+      const isPhotoOnly = dest.videos.length === 0 && dest.photos.length > 0;
+      const badgeHTML = isPhotoOnly
+        ? `<i class="fas fa-images"></i> ${dest.photos.length} ${dest.photos.length === 1 ? 'Photo' : 'Photos'}`
+        : `<i class="fas fa-video"></i> ${dest.videos.length} ${dest.videos.length === 1 ? 'Vlog' : 'Vlogs'}`;
+      const listHTML = isPhotoOnly
+        ? `<li><i class="fas fa-images"></i> <span>${escapeHTML(dest.name)} Photo Gallery</span></li>`
+        : dest.videos.map(v => `<li><i class="fas fa-play-circle"></i> <span>${escapeHTML(v.title)}</span></li>`).join('');
+
+      return `
+        <article class="destination-card ${dest.id === selectedDestinationId ? 'active' : ''}" data-dest-id="${escapeHTML(dest.id)}">
+          <div class="destination-card-media">
+            <img src="${escapeHTML(dest.coverImage)}" alt="${escapeHTML(dest.name)}" loading="lazy">
+            <span class="destination-card-badge">${badgeHTML}</span>
+          </div>
+          <div class="destination-card-body">
+            <span class="destination-card-state">${escapeHTML(dest.state)}</span>
+            <h3 class="destination-card-title">${escapeHTML(dest.name)}</h3>
+            <ul class="destination-card-vlogs">
+              ${listHTML}
+            </ul>
+          </div>
+        </article>
+      `;
+    }).join('');
 
     gridEl.querySelectorAll('.destination-card').forEach(card => {
       card.addEventListener('click', () => {
@@ -330,7 +395,7 @@ document.addEventListener('DOMContentLoaded', () => {
         html: `
           <div class="vlog-pin" style="background-color: ${escapeHTML(dest.markerColor || '#E50914')};">
             <i class="fas ${escapeHTML(dest.markerIcon || 'fa-map-marker-alt')}"></i>
-            <span class="vlog-pin-count">${dest.videos.length}</span>
+            <span class="vlog-pin-count">${dest.videos.length > 0 ? dest.videos.length : dest.photos.length}</span>
           </div>
         `,
         iconSize: [38, 46],

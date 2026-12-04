@@ -14,7 +14,7 @@ const vlogDestinations = [
     state: 'Andhra Pradesh',
     types: ['Devotional Places'],
     coords: [16.5062, 80.6480],
-    markerIcon: 'fa-person-walking',
+    markerIcon: 'fa-om',
     markerColor: '#E50914',
     description:
       'Along the banks of the Krishna River and home to Kanaka Durga Temple, Vijayawada hosts the iconic 36 km National Youth Day D2D Walk from Guntur.',
@@ -30,7 +30,7 @@ const vlogDestinations = [
     state: 'Andhra Pradesh',
     types: ['Devotional Places'],
     coords: [16.4307, 80.5525],
-    markerIcon: 'fa-gopuram',
+    markerIcon: 'fa-om',
     markerColor: '#f39c12',
     description:
       'Famous for the sacred Panakala Lakshmi Narasimha Swamy Temple nestled on a hill, Mangalagiri is where the vlogging journey began and returned for Karthika Deepotsavam.',
@@ -62,7 +62,7 @@ const vlogDestinations = [
     state: 'Andhra Pradesh',
     types: ['Devotional Places', 'Travel Destinations'],
     coords: [15.1342, 78.6725],
-    markerIcon: 'fa-mountain-sun',
+    markerIcon: 'fa-mountain',
     markerColor: '#ff4757',
     description:
       'Nestled in the rugged Nallamala hills, Ahobilam is the sacred abode of the Nava Narasimha temples and the challenging trek to the legendary Ugra Stambham.',
@@ -78,7 +78,7 @@ const vlogDestinations = [
     state: 'Andhra Pradesh',
     types: ['Devotional Places', 'Travel Destinations'],
     coords: [15.4716, 78.6258],
-    markerIcon: 'fa-water',
+    markerIcon: 'fa-om',
     markerColor: '#1abc9c',
     description:
       'Surrounded by lush Nallamala forests in Nandyal district, Mahanandi is renowned for its crystal-clear perennial springs and ancient Shiva temple.',
@@ -94,7 +94,7 @@ const vlogDestinations = [
     state: 'Kerala',
     types: ['Travel Destinations'],
     coords: [10.1632, 76.6413],
-    markerIcon: 'fa-tree',
+    markerIcon: 'fa-mountain',
     markerColor: '#2ecc71',
     description:
       'God’s Own Country—an unforgettable out-of-state CSE branch industrial tour filled with misty hills, backwaters, beaches, and lifelong memories.',
@@ -110,7 +110,7 @@ const vlogDestinations = [
     state: 'Andhra Pradesh',
     types: ['Devotional Places'],
     coords: [13.6288, 79.4192],
-    markerIcon: 'fa-landmark',
+    markerIcon: 'fa-om',
     markerColor: '#9b59b6',
     description:
       'The sacred hills of Tirumala and Tirupati, home to Lord Venkateswara and the very first group trip that sparked countless future vlogs.',
@@ -126,7 +126,7 @@ const vlogDestinations = [
     state: 'Andhra Pradesh',
     types: ['Travel Destinations'],
     coords: [16.2591, 80.2647],
-    markerIcon: 'fa-fort-awesome',
+    markerIcon: 'fa-mountain',
     markerColor: '#3498db',
     description:
       'Historic hilltop fort in Guntur district offering panoramic valley views, stone trails, and our very first trekking adventure.',
@@ -134,6 +134,48 @@ const vlogDestinations = [
       videoIds: [8],
       series: ['KONDAVEEDU VLOG'],
       keywords: ['kondaveedu']
+    }
+  },
+  {
+    id: 'ponnur',
+    name: 'Ponnur',
+    state: 'Andhra Pradesh',
+    types: ['Devotional Places', 'Travel Destinations'],
+    coords: [16.0667, 80.5500],
+    markerIcon: 'fa-om',
+    markerColor: '#e84393',
+    description:
+      'A scenic and spiritual town in Guntur district, Andhra Pradesh, featured in the UCSR Vlogs photo gallery.',
+    image: 'https://apisgp1.pcloud.com/getpubthumb?code=XZsm0sJZvojtW5NQ8JyeWuEpibOguVOE75dk&fileid=96994414482&size=1600x1200&crop=0&type=jpg',
+    photos: [
+      'https://apisgp1.pcloud.com/getpubthumb?code=XZsm0sJZvojtW5NQ8JyeWuEpibOguVOE75dk&fileid=96994414482&size=1600x1200&crop=0&type=jpg',
+      'https://apisgp1.pcloud.com/getpubthumb?code=XZQh0sJZcD2fjgubJoJs3FBoCG1lHu3t0IWk&fileid=96994975241&size=1600x1200&crop=0&type=jpg',
+      'https://apisgp1.pcloud.com/getpubthumb?code=XZbh0sJZloY7BL43SeSRbv1wP8q59Fug0Uz7&fileid=96994974945&size=1600x1200&crop=0&type=jpg'
+    ],
+    matchRules: {
+      videoIds: [],
+      series: [],
+      keywords: ['ponnur']
+    }
+  },
+  {
+    id: 'annavaram',
+    name: 'Annavaram',
+    state: 'Andhra Pradesh',
+    types: ['Devotional Places'],
+    coords: [17.2999, 82.4024],
+    markerIcon: 'fa-om',
+    markerColor: '#ff6b35',
+    description:
+      'Home to the sacred Sri Veera Venkata Satyanarayana Swamy Temple atop Ratnagiri Hill in Andhra Pradesh, featured in the UCSR Vlogs photo gallery.',
+    image: 'https://apisgp1.pcloud.com/getpubthumb?code=XZfsKsJZNgdUTGGL5uSDtsF9zgGfVXm4fv5y&fileid=97083966472&size=1600x1200&crop=0&type=jpg',
+    photos: [
+      'https://apisgp1.pcloud.com/getpubthumb?code=XZfsKsJZNgdUTGGL5uSDtsF9zgGfVXm4fv5y&fileid=97083966472&size=1600x1200&crop=0&type=jpg'
+    ],
+    matchRules: {
+      videoIds: [],
+      series: [],
+      keywords: ['annavaram']
     }
   }
 ];

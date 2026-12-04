@@ -265,6 +265,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Upcoming (views: "Uploading Soon") — placed right after Featured Vlog
+  const getUpcomingTimestamp = (v) => {
+    if (v.expectedDate) {
+      if (/december\s+2026/i.test(v.expectedDate)) return Date.parse('2026-12-28');
+      if (/january\s+2027/i.test(v.expectedDate)) return Date.parse('2027-01-14');
+      const parsed = Date.parse(v.expectedDate);
+      if (!Number.isNaN(parsed)) return parsed;
+    }
+    return Number.MAX_SAFE_INTEGER;
+  };
+  const upcomingVideos = videos
+    .filter(v => v.views === 'Uploading Soon')
+    .sort((a, b) => getUpcomingTimestamp(a) - getUpcomingTimestamp(b));
+  renderRow('upcoming-section', 'Upcoming', '', upcomingVideos);
+
   // 1. Most Watched (mostViewed: true)
   const mostWatched = videos.filter(v => v.mostViewed);
   renderRow('most-watched-section', 'Most Watched', '', mostWatched);
@@ -307,7 +322,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const ts = Date.parse(v.dateAdded);
         if (!Number.isNaN(ts)) return ts;
       }
-      if (v.expectedDate) return Date.parse('2027-01-14');
+      if (v.expectedDate) return getUpcomingTimestamp(v);
       return Number.MAX_SAFE_INTEGER;
     };
 
