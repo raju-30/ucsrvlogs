@@ -177,6 +177,26 @@ const vlogDestinations = [
       series: [],
       keywords: ['annavaram']
     }
+  },
+  {
+    id: 'amaravati',
+    name: 'Amaravati',
+    state: 'Andhra Pradesh',
+    types: ['Devotional Places', 'Travel Destinations'],
+    coords: [16.5809, 80.3589],
+    markerIcon: 'fa-om',
+    markerColor: '#00a8ff',
+    description:
+      'Situated along the Krishna River in Andhra Pradesh, Amaravati is home to the sacred Amareswara Swamy Temple (one of the Pancharama Kshetras) and historic heritage, featured in the UCSR Vlogs photo gallery.',
+    image: 'https://apisgp1.pcloud.com/getpubthumb?code=XZdtfDJZ5MeQiTrtLoLPMcIvtY9fUubGFKsk&fileid=97314785064&size=3280x1476&crop=0&type=jpg',
+    photos: [
+      'https://apisgp1.pcloud.com/getpubthumb?code=XZdtfDJZ5MeQiTrtLoLPMcIvtY9fUubGFKsk&fileid=97314785064&size=3280x1476&crop=0&type=jpg'
+    ],
+    matchRules: {
+      videoIds: [],
+      series: [],
+      keywords: ['amaravati', 'amaravathi']
+    }
   }
 ];
 

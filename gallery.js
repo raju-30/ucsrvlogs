@@ -14,6 +14,14 @@ const gallerySections = [
     images: [
       'https://apisgp1.pcloud.com/getpubthumb?code=XZfsKsJZNgdUTGGL5uSDtsF9zgGfVXm4fv5y&fileid=97083966472&size=1600x1200&crop=0&type=jpg'
     ]
+  },
+  {
+    place: 'Amaravati',
+    aspectRatio: '3280 / 1476',
+    wide: true,
+    images: [
+      'https://apisgp1.pcloud.com/getpubthumb?code=XZdtfDJZ5MeQiTrtLoLPMcIvtY9fUubGFKsk&fileid=97314785064&size=3280x1476&crop=0&type=jpg'
+    ]
   }
 ];
 
@@ -94,11 +102,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     container.innerHTML = gallerySections.map(section => {
       const slug = section.place.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const cardClass = section.wide ? 'gallery-card gallery-card-wide' : 'gallery-card';
+      const cardStyle = section.aspectRatio ? ` style="aspect-ratio: ${escapeHTML(section.aspectRatio)};"` : '';
       const cardsHTML = section.images.map(imgUrl => {
         const idx = flatItems.length;
         flatItems.push({ place: section.place, image: imgUrl });
         return `
-          <figure class="gallery-card" data-index="${idx}" tabindex="0" role="button" aria-label="${escapeHTML(section.place)}">
+          <figure class="${cardClass}"${cardStyle} data-index="${idx}" tabindex="0" role="button" aria-label="${escapeHTML(section.place)}">
             <img src="${escapeHTML(imgUrl)}" alt="${escapeHTML(section.place)}" loading="lazy">
             <span class="gallery-expand-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>
           </figure>

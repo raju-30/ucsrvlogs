@@ -68,6 +68,16 @@
   transform: scale(1.05);
 }
 
+.gallery-card-wide img {
+  object-fit: contain;
+}
+
+@media (min-width: 700px) {
+  .gallery-card-wide {
+    grid-column: span 2;
+  }
+}
+
 .gallery-card-overlay {
   position: absolute;
   inset: 0;

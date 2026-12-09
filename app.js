@@ -268,6 +268,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Upcoming (views: "Uploading Soon") — placed right after Featured Vlog
   const getUpcomingTimestamp = (v) => {
     if (v.expectedDate) {
+      if (/third\s+week\s+of\s+december\s+2026/i.test(v.expectedDate)) return Date.parse('2026-12-18');
+      if (/(?:last|fourth)\s+week\s+of\s+december\s+2026/i.test(v.expectedDate)) return Date.parse('2026-12-28');
       if (/december\s+2026/i.test(v.expectedDate)) return Date.parse('2026-12-28');
       if (/january\s+2027/i.test(v.expectedDate)) return Date.parse('2027-01-14');
       const parsed = Date.parse(v.expectedDate);

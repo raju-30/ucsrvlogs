@@ -335,7 +335,7 @@ title:"PARADISE REVIEW",
 category:"Reviews",
 series:"MOVIE REVIEWS",
 episode:1,
-totalEpisodes:1,
+totalEpisodes:3,
 featured:false,
 mostViewed:false,
 views:"41",
@@ -355,7 +355,7 @@ title:"Ramayana Part-1",
 category:"Reviews",
 series:"MOVIE REVIEWS",
 episode:2,
-totalEpisodes:2,
+totalEpisodes:3,
 featured:false,
 mostViewed:false,
 views:"20",
@@ -389,6 +389,24 @@ As 2026 draws to a close, a group of students unexpectedly receive tickets for t
 
 Maybe this is what it feels like when Swami calls.`,
 expectedDate:"Last week of December 2026."
+},
+
+{
+id:20,
+title:"Avengers: Doomsday – Fan Review",
+category:"Reviews",
+series:"MOVIE REVIEWS",
+episode:3,
+totalEpisodes:3,
+featured:false,
+mostViewed:false,
+views:"Uploading Soon",
+searchTerms:"Avengers Doomsday Fan Review Marvel Movie Review",
+thumbnail:"https://res.cloudinary.com/dbo0t5d3t/image/upload/v1796812409/Avengers-Doomsday-Fan-Review_s4pvlb.jpg",
+description:`Prapancha Yatrikudu gears up for an honest fan review of Avengers: Doomsday!
+As Doctor Doom steps into the MCU spotlight and the multiverse faces its biggest collision yet, we break down the story, surprises, fan-favorite moments, and everything that makes Doomsday worth the hype.
+Stay tuned for our verdict and share your thoughts in the comments!`,
+expectedDate:"Third week of December 2026."
 }
 
 ];
