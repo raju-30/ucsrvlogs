@@ -1,5 +1,23 @@
 const newlyUploadedVideos = [
   {
+    id: 20,
+    title: "Avengers: Doomsday – Fan Review",
+    category: "Reviews",
+    series: "MOVIE REVIEWS",
+    episode: 3,
+    totalEpisodes: 3,
+    featured: false,
+    mostViewed: false,
+    views: "15",
+    searchTerms: "Avengers Doomsday Fan Review Marvel Movie Review",
+    duration: "8:50",
+    thumbnail: "https://res.cloudinary.com/dbo0t5d3t/image/upload/v1796812409/Avengers-Doomsday-Fan-Review_s4pvlb.jpg",
+    youtube: "https://youtu.be/8L3ZsEYvk_w",
+    description: `Prapancha Yatrikudu gears up for an honest fan review of Avengers: Doomsday!
+As Doctor Doom steps into the MCU spotlight and the multiverse faces its biggest collision yet, we break down the story, surprises, fan-favorite moments, and everything that makes Doomsday worth the hype.`,
+    dateAdded: "2026-12-23"
+  },
+  {
     id: 16,
     title: "Mangalgiri Vlog – Season 2",
     category: "Devotional",
@@ -37,25 +55,6 @@ Same Place. Same Temple. Where It All Began, and a New Chapter Unfolds.`,
 From the grand visual storytelling and powerful performances to the standout cinematic moments, we break down what makes this epic adaptation worth experiencing.
 Have a watch and share your thoughts in the comments!`,
     dateAdded: "2026-11-05"
-  },
-  {
-    id: 15,
-    title: "PARADISE REVIEW",
-    category: "Reviews",
-    series: "MOVIE REVIEWS",
-    episode: 1,
-    totalEpisodes: 3,
-    featured: false,
-    mostViewed: false,
-    views: "41",
-    searchTerms: "Paradise Movie Review",
-    duration: "5:20",
-    thumbnail: "https://res.cloudinary.com/dbo0t5d3t/image/upload/v1791006507/Paradise_review_kgvmqn.png",
-    youtube: "https://youtu.be/FMMexZdyPuk?si=mKvEkiClkVAVWBtV",
-    description: `Prapancha Yatrikudu gives an in-depth review of the movie Paradise.
-Unpacking the storyline, performances, and key cinematic highlights in this engaging video review.
-Join the journey as we share honest insights and thoughts on Paradise.`,
-    dateAdded: "2026-10-02"
   }
 ];
 

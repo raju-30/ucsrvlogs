@@ -400,13 +400,14 @@ episode:3,
 totalEpisodes:3,
 featured:false,
 mostViewed:false,
-views:"Uploading Soon",
+views:"15",
 searchTerms:"Avengers Doomsday Fan Review Marvel Movie Review",
+duration:"8:50",
 thumbnail:"https://res.cloudinary.com/dbo0t5d3t/image/upload/v1796812409/Avengers-Doomsday-Fan-Review_s4pvlb.jpg",
+youtube:"https://youtu.be/8L3ZsEYvk_w",
 description:`Prapancha Yatrikudu gears up for an honest fan review of Avengers: Doomsday!
-As Doctor Doom steps into the MCU spotlight and the multiverse faces its biggest collision yet, we break down the story, surprises, fan-favorite moments, and everything that makes Doomsday worth the hype.
-Stay tuned for our verdict and share your thoughts in the comments!`,
-expectedDate:"Third week of December 2026."
+As Doctor Doom steps into the MCU spotlight and the multiverse faces its biggest collision yet, we break down the story, surprises, fan-favorite moments, and everything that makes Doomsday worth the hype.`,
+dateAdded:"2026-12-23"
 }
 
 ];
