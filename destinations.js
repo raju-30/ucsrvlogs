@@ -113,9 +113,9 @@ const vlogDestinations = [
     markerIcon: 'fa-om',
     markerColor: '#9b59b6',
     description:
-      'The sacred hills of Tirumala and Tirupati, home to Lord Venkateswara and the very first group trip that sparked countless future vlogs.',
+      'The sacred hills of Tirumala and Tirupati, home to Lord Venkateswara—where the very first group trip sparked countless vlogs and returned in Season 2 for the sacred Vaikunta Dwara Darshan.',
     matchRules: {
-      videoIds: [7],
+      videoIds: [7, 19, 21],
       series: ['TIRUPATI VLOG'],
       keywords: ['tirupati', 'tirumala']
     }

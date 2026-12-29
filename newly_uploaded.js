@@ -1,5 +1,27 @@
 const newlyUploadedVideos = [
   {
+    id: 19,
+    title: "Tirupati Vlog – Season 2 | Ep 1",
+    category: "Devotional",
+    series: "TIRUPATI VLOG",
+    season: 2,
+    totalSeasons: 2,
+    episode: 1,
+    totalEpisodes: 2,
+    featured: false,
+    mostViewed: false,
+    views: "0",
+    searchTerms: "Tirupati Vaikunta Dwara Darshan Season 2 Episode 1",
+    thumbnail: "https://res.cloudinary.com/dbo0t5d3t/image/upload/v1796368712/Golden-hour_Tirupati_Darshan_poster_ydx2mt.png",
+    youtube: "https://youtu.be/FPd-X7hl5BU",
+    description: `“They say you can visit Tirupati only when Lord Venkateswara calls you.”
+
+As 2026 draws to a close, a group of students unexpectedly receive tickets for the sacred Vaikunta Dwara Darshan. For them, the tickets feel like a blessing. Their final trip of the year will take them to Tirupati, together, for a darshan none of them saw coming.
+
+Maybe this is what it feels like when Swami calls.`,
+    dateAdded: "2026-12-29"
+  },
+  {
     id: 20,
     title: "Avengers: Doomsday – Fan Review",
     category: "Reviews",
@@ -36,25 +58,6 @@ As Doctor Doom steps into the MCU spotlight and the multiverse faces its biggest
     description: `A group of final-year friends sets out on a memorable journey to Mangalagiri for their college-organized Karthika Deepotsavam, marking their first last event of college life. Amidst celebrations, friendship, and nostalgia, the occasion holds a special meaning for a vlogger returning to the very temple where his journey first began.
 Same Place. Same Temple. Where It All Began, and a New Chapter Unfolds.`,
     dateAdded: "2026-11-23"
-  },
-  {
-    id: 18,
-    title: "Ramayana Part-1",
-    category: "Reviews",
-    series: "MOVIE REVIEWS",
-    episode: 2,
-    totalEpisodes: 3,
-    featured: false,
-    mostViewed: false,
-    views: "20",
-    searchTerms: "Ramayana Part-1 Ramayana Part 1 Movie Review",
-    duration: "9:51",
-    thumbnail: "https://res.cloudinary.com/dbo0t5d3t/image/upload/v1795930650/Ramayana_p6asau.png",
-    youtube: "https://youtu.be/vQvmEQ9hbgU",
-    description: `Prapancha Yatrikudu brings you an honest review of Ramayana Part-1 — my second movie review on the channel!
-From the grand visual storytelling and powerful performances to the standout cinematic moments, we break down what makes this epic adaptation worth experiencing.
-Have a watch and share your thoughts in the comments!`,
-    dateAdded: "2026-11-05"
   }
 ];
 

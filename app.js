@@ -278,7 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return Number.MAX_SAFE_INTEGER;
   };
   const upcomingVideos = videos
-    .filter(v => v.views === 'Uploading Soon')
+    .filter(v => v.views === 'Uploading Soon' && !v.hideFromUpcoming)
     .sort((a, b) => getUpcomingTimestamp(a) - getUpcomingTimestamp(b));
   renderRow('upcoming-section', 'Upcoming', '', upcomingVideos);
 
