@@ -19,6 +19,19 @@
     --card-height: 135px;
   }
 
+  .nav-menu {
+    gap: 14px;
+  }
+
+  .nav-menu li a {
+    font-size: 13px;
+  }
+
+  .featured-spotlight-card {
+    grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
+    gap: 20px;
+  }
+
   .hero {
     height: 75vh;
   }
@@ -194,8 +207,23 @@
   }
 
   .slider-container {
-    gap: 15px;
-    padding: 10px 0;
+    gap: 14px;
+    padding: 14px 4px 18px;
+  }
+
+  .card-play-btn {
+    top: 34%;
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+
+  .card-info-overlay {
+    padding: 24px 10px 9px;
+  }
+
+  .video-card:hover {
+    transform: scale(1.03);
   }
 
   .slider-arrow {
@@ -252,8 +280,8 @@
 
 @media (max-width: 480px) {
   :root {
-    --card-width: 150px;
-    --card-height: 84px;
+    --card-width: 168px;
+    --card-height: 95px;
   }
 
   .hero {
@@ -275,30 +303,45 @@
     width: 100%;
   }
 
-  /* Smaller Hover Overlays inside cards on mobile to avoid overflow */
+  /* Compact hover overlays inside cards on mobile to avoid overlap */
+  .card-info-overlay {
+    padding: 22px 8px 7px;
+  }
+
   .card-title {
     font-size: 11px;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
 
   .card-meta {
     font-size: 9px;
-    gap: 6px;
+    gap: 2px 6px;
   }
 
   .card-meta-category {
     font-size: 8px;
   }
 
+  .card-meta-duration {
+    display: none;
+  }
+
   .card-play-btn {
-    width: 30px;
-    height: 30px;
-    font-size: 12px;
+    top: 30%;
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
   }
 
   .card-badge {
+    top: 6px;
+    right: 6px;
     font-size: 8px;
-    padding: 2px 4px;
+    padding: 2px 5px;
+  }
+
+  .video-card:hover {
+    transform: none;
   }
 
   /* Exact 2 column grids for search and recommendations on mobile */

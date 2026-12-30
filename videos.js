@@ -318,7 +318,7 @@ title:"BANANA JUICE VLOG",
 category:"Food",
 series:"FOOD VLOGS",
 episode:1,
-totalEpisodes:1,
+totalEpisodes:2,
 featured:false,
 mostViewed:false,
 views:"26",
@@ -380,7 +380,7 @@ episode:1,
 totalEpisodes:2,
 featured:false,
 mostViewed:false,
-views:"0",
+views:"57",
 searchTerms:"Tirupati Vaikunta Dwara Darshan Season 2 Episode 1",
 thumbnail:"https://res.cloudinary.com/dbo0t5d3t/image/upload/v1796368712/Golden-hour_Tirupati_Darshan_poster_ydx2mt.png",
 youtube:"https://youtu.be/FPd-X7hl5BU",
@@ -432,6 +432,25 @@ youtube:"https://youtu.be/8L3ZsEYvk_w",
 description:`Prapancha Yatrikudu gears up for an honest fan review of Avengers: Doomsday!
 As Doctor Doom steps into the MCU spotlight and the multiverse faces its biggest collision yet, we break down the story, surprises, fan-favorite moments, and everything that makes Doomsday worth the hype.`,
 dateAdded:"2026-12-23"
+},
+
+{
+id:22,
+title:"Wheat Halwa",
+category:"Food",
+series:"FOOD VLOGS",
+episode:2,
+totalEpisodes:2,
+featured:false,
+mostViewed:false,
+views:"2",
+searchTerms:"Wheat Halwa Food Vlog Prapancha Yatrikudu",
+duration:"13:49",
+thumbnail:"https://res.cloudinary.com/dbo0t5d3t/image/upload/v1798635390/Wheat_Halwa_Food_Vlog_Thumbnail_rtljtv.png",
+youtube:"https://youtu.be/6oGo96FL7bc",
+description:`Before diving into the release of Tirupati Season 2 Episode 2, have a look at this food vlog by Prapancha Yatrikudu.
+Dish name: Wheat Halwa.`,
+dateAdded:"2026-12-30"
 }
 
 ];
