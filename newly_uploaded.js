@@ -10,7 +10,7 @@ const newlyUploadedVideos = [
     totalEpisodes: 2,
     featured: false,
     mostViewed: false,
-    views: "0",
+    views: "57",
     searchTerms: "Tirupati Vaikunta Dwara Darshan Season 2 Episode 1",
     thumbnail: "https://res.cloudinary.com/dbo0t5d3t/image/upload/v1796368712/Golden-hour_Tirupati_Darshan_poster_ydx2mt.png",
     youtube: "https://youtu.be/FPd-X7hl5BU",
